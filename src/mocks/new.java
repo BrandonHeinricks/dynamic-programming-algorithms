@@ -3,7 +3,7 @@ package mocks;
  class New {
     
 
-//Solunción O(N * K)
+//Solunción O(N * K) tanto de tiempo como de memoria.
 
     public int llenarSaco(int[] volumenCajas, int volSaco){
         int[][] dp = new int[volumenCajas.length +1][volSaco +1];
@@ -27,6 +27,28 @@ package mocks;
     }
 
 
+    //Solucion con O(n * k) de tiempo y O(k) de memoria
+    public int llenarSacoOp(int[] volumenCajas, int volSaco){
+        int[][] dp = new int[2][volSaco + 1];
+        for (int j=0; j<=volSaco; j++){
+            dp[0][j]=0;
+        }
+        for (int i=0; i<=1; i++){
+            dp[i][0]=0;
+        }
+        for(int i = 1; i <= volumenCajas.length; i++){
+            for(int j = 1; j <= volSaco; j++){
+                if(volumenCajas[i-1] > j){ // NO cabe
+                    dp[i % 2][j] = dp[(i-1) % 2][j];
+                }
+                else{ // SI cabe
+                    dp[i % 2][j] = Math.max(dp[(i-1) % 2][j] , 1 + dp[i % 2][j - volumenCajas[i-1]]);
+                }
+            }
+        }
+        return dp[volumenCajas.length % 2][volSaco];
+    }
 
-    
+
+
 }
