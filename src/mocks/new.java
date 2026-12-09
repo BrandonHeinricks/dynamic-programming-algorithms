@@ -76,4 +76,25 @@ package mocks;
         }
         return maxBeneficio[litros.length][T];
     }
+
+
+
+
+
+    //conseguir tamaño del mayor subArray ordenado de manera ascendente
+
+    public int longMaxSubArrayOrdenado(int[] array){
+        int max_Total = 1;
+        int max_End = 1;
+        for(int i = 1; i < array.length; i++){
+            if(array[i-1] > array[i]){
+                max_End = 1;
+            }else{
+                max_End ++;
+            }
+            max_Total = Math.max(max_End , max_Total);
+        }
+        return max_Total;
+    }
+
 }
