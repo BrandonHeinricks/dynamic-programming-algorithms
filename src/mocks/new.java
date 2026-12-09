@@ -33,7 +33,7 @@ package mocks;
         for (int j=0; j<=volSaco; j++){
             dp[0][j]=0;
         }
-        for (int i=0; i<=1; i++){
+        for (int i=0; i<=1; i++){  
             dp[i][0]=0;
         }
         for(int i = 1; i <= volumenCajas.length; i++){
@@ -49,6 +49,31 @@ package mocks;
         return dp[volumenCajas.length % 2][volSaco];
     }
 
+    
+
+    // 2022  diciembre, Empresa de aceite de oliva con una lista de clientes , T = maximo de aceite en litros q puede vender en el dia, 
+    // quiere maximizar  su beneficio
 
 
+    public int maximoBeneficio(int[] litros, int[] precioLitro, int[] coste, int T){
+    
+        int[][] maxBeneficio = new int[litros.length + 1][T + 1];
+        for (int x = 0; x <= T; x++) {
+            maxBeneficio[0][x] = 0;
+        }
+        for (int i = 0; i <= litros.length; i++) {
+            maxBeneficio[i][0] = 0;
+        }
+        for(int i = 1; i <= litros.length; i++){
+            for(int x = 1; x <= T; x++){
+                if(litros[i - 1] > x){ // no le podemos vender, pq no cubrimos lo q pide
+                   maxBeneficio[i][x] = maxBeneficio[i-1][x]; 
+                }
+                else{ // SI podemos venderle a este cliente, 
+                    maxBeneficio[i][x] = Math.max(maxBeneficio[i-1][x] , (litros[i - 1] * precioLitro[i - 1] - coste[i - 1]) + maxBeneficio[i - 1][x - litros[i - 1]]);
+                }
+            }
+        }
+        return maxBeneficio[litros.length][T];
+    }
 }
