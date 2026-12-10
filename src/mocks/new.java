@@ -146,6 +146,25 @@ package mocks;
     return maxbe[N][x];
 }
 
+    // 2024 december
+    // min valor de un subArray de negativos , complejidad O(N) en tiempo, O(1) en memoria
+
+
+    public int minPeriodosNegativos(int[] registros){
+        int min_total = 0;
+        int min_continuo = 0;
+        for(int i = 0; i < registros.length; i++){
+            if(registros[i] < 0){ // caso donde es negativo
+                min_continuo += registros[i];
+            }else{
+                min_continuo = 0;
+            }
+            min_total = Math.min(min_continuo, min_total);
+        }
+        return min_total;
+    }
+
+
 
 
 
