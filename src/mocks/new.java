@@ -99,7 +99,6 @@ package mocks;
 
 
     //diciembre 2025,tipos de marmol, maximizar beneficio
-
     public int maxBeneficio (int[] vA, int[] vB, int x){
         int[][] maxbe = new int[2][x + 1];
         for(int i = 0; i <= x; i++){
@@ -119,6 +118,35 @@ package mocks;
         }
         return maxbe[vA.length % 2][x];
     }
+
+
+    //Solución no optima en memoria
+    public int maxBeneficio(int[] vA, int[] vB, int x) {
+    int N = vA.length;
+
+    int[][] maxbe = new int[N + 1][x + 1];
+
+    for (int c = 0; c <= x; c++) {
+        maxbe[0][c] = 0;
+    }
+    for (int f = 1; f <= N; f++) {
+        maxbe[f][0] = maxbe[f - 1][0] + vB[f - 1];
+    }
+
+    for (int f = 1; f <= N; f++) {
+        int valA = vA[f - 1];
+        int valB = vB[f - 1];
+
+        for (int c = 1; c <= x; c++) {
+            int sinUsarA = maxbe[f - 1][c] + valB;
+            int usandoA = maxbe[f - 1][c - 1] + valA;
+            maxbe[f][c] = Math.max(sinUsarA, usandoA);
+        }
+    }
+    return maxbe[N][x];
+}
+
+
 
 
 
